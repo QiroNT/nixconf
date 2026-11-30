@@ -127,7 +127,7 @@
           };
         }
 
-        (lib.optionalAttrs (host.class == "nixos") {
+        (lib.optionalAttrs host.isLinux {
           home.packages = with pkgs; [
             # cli stuff
             rime-cli
@@ -167,7 +167,7 @@
           '';
         })
 
-        (lib.optionalAttrs (host.class == "darwin") {
+        (lib.optionalAttrs host.isDarwin {
           programs.zsh.initContent = ''
             # pnpm
             export PNPM_HOME="${config.home.homeDirectory}/Library/pnpm"

@@ -98,7 +98,7 @@
           };
         }
 
-        (lib.optionalAttrs (host.class == "nixos") {
+        (lib.optionalAttrs host.isLinux {
           programs.zsh.initContent = ''
             # pnpm
             export PNPM_HOME="${config.home.homeDirectory}/.local/share/pnpm"
@@ -110,7 +110,7 @@
           '';
         })
 
-        (lib.optionalAttrs (host.class == "darwin") {
+        (lib.optionalAttrs host.isDarwin {
           programs.zsh.initContent = ''
             # pnpm
             export PNPM_HOME="${config.home.homeDirectory}/Library/pnpm"

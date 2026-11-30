@@ -59,7 +59,7 @@
           };
         }
 
-        (lib.optionalAttrs (host.class == "nixos") {
+        (lib.optionalAttrs host.isLinux {
           # for git credentials
           home.packages = with pkgs; [ libsecret ];
           programs.git.settings = {
@@ -67,7 +67,7 @@
           };
         })
 
-        (lib.optionalAttrs (host.class == "darwin") {
+        (lib.optionalAttrs host.isDarwin {
 
         })
       ];

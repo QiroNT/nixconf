@@ -6,7 +6,7 @@
     includes = [
       den.batteries.define-user
     ]
-    + (with den.aspects; [
+    ++ (with den.aspects; [
       profile.base-home
 
       nix

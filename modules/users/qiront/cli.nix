@@ -66,7 +66,7 @@
           ];
         }
 
-        (lib.optionalAttrs (host.class == "nixos") {
+        (lib.optionalAttrs host.isLinux {
           home.packages = with pkgs; [
             # cli stuff
             psmisc # killall
@@ -87,7 +87,7 @@
           ];
         })
 
-        (lib.optionalAttrs (host.class == "darwin") {
+        (lib.optionalAttrs host.isDarwin {
         })
       ];
     };

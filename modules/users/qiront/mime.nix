@@ -7,7 +7,7 @@
       pkgs,
       ...
     }:
-    lib.optionalAttrs (host.class == "nixos") {
+    lib.optionalAttrs host.isLinux {
       xdg.mimeApps = {
         enable = true;
         defaultApplicationPackages = with pkgs; [

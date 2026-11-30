@@ -2,7 +2,7 @@
 {
   den.aspects.qiront.paneru.homeManager =
     { host, ... }:
-    lib.optionalAttrs (host.class == "darwin") {
+    lib.optionalAttrs host.isDarwin {
       imports = [
         inputs.paneru.homeModules.paneru
       ];

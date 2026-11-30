@@ -27,11 +27,11 @@
           };
         }
 
-        (lib.optionalAttrs (host.class == "nixos") {
+        (lib.optionalAttrs host.isLinux {
 
         })
 
-        (lib.optionalAttrs (host.class == "darwin") {
+        (lib.optionalAttrs host.isDarwin {
 
         })
       ];

@@ -78,7 +78,7 @@
           };
         }
 
-        (lib.optionalAttrs (lib.hasSuffix "-linux" host.system) {
+        (lib.optionalAttrs host.isLinux {
           # for git credentials
           home.packages = with pkgs; [ libsecret ];
           programs.git.settings = {
@@ -86,7 +86,7 @@
           };
         })
 
-        (lib.optionalAttrs (lib.hasSuffix "-darwin" host.system) {
+        (lib.optionalAttrs host.isDarwin {
 
         })
       ];

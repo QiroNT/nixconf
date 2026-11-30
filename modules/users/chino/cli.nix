@@ -66,7 +66,7 @@
           ];
         }
 
-        (lib.optionalAttrs (lib.hasSuffix "-linux" host.system) {
+        (lib.optionalAttrs host.isLinux {
           home.packages = with pkgs; [
             # cli stuff
             psmisc # killall
@@ -87,7 +87,7 @@
           ];
         })
 
-        (lib.optionalAttrs (lib.hasSuffix "-darwin" host.system) {
+        (lib.optionalAttrs host.isDarwin {
         })
       ];
     };

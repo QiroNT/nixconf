@@ -78,7 +78,7 @@
 
     homeManager =
       { host, config, ... }:
-      lib.optionalAttrs (host.class == "nixos") {
+      lib.optionalAttrs host.isLinux {
         imports = [
           inputs.dms.homeModules.dank-material-shell
           inputs.dms.homeModules.niri

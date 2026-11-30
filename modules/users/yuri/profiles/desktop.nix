@@ -9,7 +9,7 @@
     { host, pkgs, ... }:
     {
       imports = [
-        (lib.optionalAttrs (host.class == "nixos") {
+        (lib.optionalAttrs host.isLinux {
           home.packages = with pkgs; [
             # apps
             audacity
@@ -56,7 +56,7 @@
           };
         })
 
-        (lib.optionalAttrs (host.class == "darwin") {
+        (lib.optionalAttrs host.isDarwin {
 
         })
       ];

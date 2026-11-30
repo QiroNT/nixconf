@@ -8,14 +8,14 @@
           home.packages = with pkgs; [ tlrc ];
         }
 
-        (lib.optionalAttrs (host.class == "nixos") {
+        (lib.optionalAttrs host.isLinux {
           services.tldr-update = {
             enable = true;
             package = pkgs.tlrc;
           };
         })
 
-        (lib.optionalAttrs (host.class == "darwin") {
+        (lib.optionalAttrs host.isDarwin {
 
         })
       ];

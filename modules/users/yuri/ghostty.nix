@@ -2,7 +2,7 @@
 {
   den.aspects.yuri.ghostty.homeManager =
     { host, ... }:
-    lib.optionalAttrs (host.class == "nixos") {
+    lib.optionalAttrs host.isLinux {
       programs.ghostty = {
         enable = true;
         settings = {

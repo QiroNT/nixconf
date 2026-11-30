@@ -13,7 +13,7 @@
           };
         }
 
-        (lib.optionalAttrs (host.class == "nixos") {
+        (lib.optionalAttrs host.isLinux {
           home.packages = with pkgs; [ kdePackages.breeze-icons ];
 
           stylix = {
@@ -27,7 +27,7 @@
           };
         })
 
-        (lib.optionalAttrs (host.class == "darwin") {
+        (lib.optionalAttrs host.isDarwin {
 
         })
       ];
