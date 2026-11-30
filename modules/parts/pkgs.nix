@@ -25,6 +25,12 @@ in
 {
   den.aspects.nixpkgs.os.nixpkgs = nixpkgsArgs;
 
+  den.schema.home =
+    { home, ... }:
+    {
+      pkgs = import inputs.nixpkgs ({ inherit (home) system; } // nixpkgsArgs);
+    };
+
   perSystem =
     { system, ... }:
     {

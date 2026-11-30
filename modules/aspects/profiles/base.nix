@@ -191,28 +191,33 @@
       };
     };
 
-    # every user on the host gets their own `profile.base` home
     provides.to-users =
-      { host, user, ... }:
+      { user, ... }:
       {
         includes = [
-          den.aspects.nh
-          den.aspects.nix-index
+          den.aspects.profile.base-home
           (den.aspects.${user.name}.profile.base or { })
         ];
+      };
+  };
 
-        homeManager =
-          { host, ... }:
-          {
-            # let home-manager install and manage itself
-            programs.home-manager.enable = true;
+  den.aspects.profile.base-home = {
+    includes = with den.aspects; [
+      nh
+      nix-index
+    ];
 
-            # https://github.com/NixOS/nixpkgs/issues/224525
-            xdg.enable = true;
+    homeManager =
+      { host, ... }:
+      {
+        # let home-manager install and manage itself
+        programs.home-manager.enable = true;
 
-            # would prevent conflicts with kde
-            fonts.fontconfig.enable = !host.hasAspect den.aspects.kde;
-          };
+        # https://github.com/NixOS/nixpkgs/issues/224525
+        xdg.enable = true;
+
+        # would prevent conflicts with kde
+        fonts.fontconfig.enable = !(host ? hasAspect && host.hasAspect den.aspects.kde);
       };
   };
 }
