@@ -21,6 +21,8 @@
             dua
             ripgrep
             ast-grep
+
+            envoluntary
           ];
 
           programs = {
@@ -51,6 +53,10 @@
                 EDITOR = "hx";
                 VISUAL = "hx";
               };
+
+              initContent = ''
+                eval "$(${lib.getExe pkgs.envoluntary} shell hook zsh)"
+              '';
             };
 
             # use zoxide to replace cd
