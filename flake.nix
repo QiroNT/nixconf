@@ -46,8 +46,8 @@
       url = "github:vic/import-tree";
     };
 
-    easy-hosts = {
-      url = "github:tgirlcloud/easy-hosts";
+    den = {
+      url = "github:denful/den";
     };
 
     pkgs-by-name-for-flake-parts = {
@@ -116,5 +116,5 @@
 
   outputs =
     inputs@{ flake-parts, import-tree, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } (import-tree ./flakeModules);
+    flake-parts.lib.mkFlake { inherit inputs; } (import-tree ./modules);
 }

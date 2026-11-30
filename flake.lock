@@ -150,6 +150,21 @@
         "type": "github"
       }
     },
+    "den": {
+      "locked": {
+        "lastModified": 1796024480,
+        "narHash": "sha256-cMd3ms/S7i6ZXwpuUDJOCQIRfCxoFZi2swyE1cbLsiw=",
+        "owner": "denful",
+        "repo": "den",
+        "rev": "e52998ab8ecf49f7490686b76fb8e18319b633d9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denful",
+        "repo": "den",
+        "type": "github"
+      }
+    },
     "dms": {
       "inputs": {
         "dank-qml-common": "dank-qml-common",
@@ -170,21 +185,6 @@
         "owner": "duxlabs-dev",
         "ref": "stable",
         "repo": "dux-shell",
-        "type": "github"
-      }
-    },
-    "easy-hosts": {
-      "locked": {
-        "lastModified": 1779046777,
-        "narHash": "sha256-pwM/welCvrTZwJFGhDFfZBD2WtbW1rUk+NTBv91rlEA=",
-        "owner": "tgirlcloud",
-        "repo": "easy-hosts",
-        "rev": "218aa628740073cbaf136a3c4cfcdc90a61dd84f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "tgirlcloud",
-        "repo": "easy-hosts",
         "type": "github"
       }
     },
@@ -878,8 +878,8 @@
       "inputs": {
         "cachyos-pkgbuilds": "cachyos-pkgbuilds",
         "darwin": "darwin",
+        "den": "den",
         "dms": "dms",
-        "easy-hosts": "easy-hosts",
         "fenix": "fenix",
         "flake-parts": "flake-parts",
         "helix-steel": "helix-steel",
