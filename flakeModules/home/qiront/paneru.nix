@@ -32,6 +32,9 @@
 
             window_manage = "alt - v";
 
+            window_nextdisplay = "alt - ;";
+            window_nextdisplaysend = "alt + shift - ;";
+
             quit = "alt + ctrl - q";
           }
           // (
