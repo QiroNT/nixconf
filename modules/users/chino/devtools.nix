@@ -23,8 +23,7 @@
             stdmanpages
 
             # js
-            nodejs_24
-            # (corepack.override { nodejs = nodejs_24; })
+            nodejs_26
             pnpm
             bun
             dprint

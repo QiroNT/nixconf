@@ -21,8 +21,7 @@
             cmake
 
             # js
-            nodejs_24
-            # (corepack.override { nodejs = nodejs_24; })
+            nodejs_26
             bun
             dprint
 

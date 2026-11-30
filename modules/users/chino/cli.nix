@@ -18,7 +18,6 @@
             wget
             curl
             aria2
-            yt-dlp
 
             # sync
             lrzsz
@@ -32,7 +31,6 @@
             brotli
             _7zz
             asar
-            payload-dumper-go
             lz4
             cpio
 
@@ -79,11 +77,7 @@
             nfs-utils
 
             # network
-            cloudflared # tunnel
-            cloudflare-warp
             inetutils # telnet / ping
-            nixos-firewall-tool
-            tailscale
           ];
         })
 
