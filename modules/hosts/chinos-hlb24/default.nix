@@ -31,7 +31,6 @@
         ./_nixos/docker
       ];
 
-      # plain modules in _nixos/ read `self` for sops files
       _module.args.self = self;
 
       # this doesn't need to be touched,

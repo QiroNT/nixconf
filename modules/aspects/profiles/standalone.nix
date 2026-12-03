@@ -7,10 +7,7 @@
       den.batteries.define-user
     ]
     ++ (with den.aspects; [
-      profile.base-home
-
-      nix
-      stylix
+      profile.base
     ]);
 
     homeManager =

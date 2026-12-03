@@ -4,7 +4,9 @@
     includes = with den.aspects; [
       bees
       home-manager
+      nh
       nix
+      nix-index
       nixpkgs
       sing-box
       sops
@@ -191,22 +193,6 @@
       };
     };
 
-    provides.to-users =
-      { user, ... }:
-      {
-        includes = [
-          den.aspects.profile.base-home
-          (den.aspects.${user.name}.profile.base or { })
-        ];
-      };
-  };
-
-  den.aspects.profile.base-home = {
-    includes = with den.aspects; [
-      nh
-      nix-index
-    ];
-
     homeManager =
       { host, ... }:
       {
@@ -218,6 +204,15 @@
 
         # would prevent conflicts with kde
         fonts.fontconfig.enable = !(host ? hasAspect && host.hasAspect den.aspects.kde);
+      };
+
+    provides.to-users =
+      { user, ... }:
+      {
+        includes = [
+          den.aspects.profile.base
+          (den.aspects.${user.name}.profile.base or { })
+        ];
       };
   };
 }

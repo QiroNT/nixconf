@@ -52,11 +52,11 @@
       ];
     };
 
-    # every user on the host gets their own `profile.desktop` home
     provides.to-users =
-      { host, user, ... }:
+      { user, ... }:
       {
         includes = [
+          den.aspects.profile.desktop
           (den.aspects.${user.name}.profile.desktop or { })
         ];
       };
