@@ -1,5 +1,7 @@
 { den, ... }:
 {
+  den.hosts.x86_64-linux.dwarrowdelf.class = "external";
+
   den.homes.x86_64-linux."chino@dwarrowdelf" = { };
 
   den.aspects."chino@dwarrowdelf" = {

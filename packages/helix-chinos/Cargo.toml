@@ -24,10 +24,10 @@ fake = "5.1.0"
 futures = "0.3.34"
 helix-chinos-macros = { path = "helix-chinos-macros" }
 itertools = "0.15.0"
-memchr = "2.8.3"
+memchr = "2.8.4"
 steel-core = { version = "0.8.3", features = ["dylibs", "sync"] }
-textwrap = "0.16.2"
-unicode-width = "0.2.2"
+textwrap = "0.16.4"
+unicode-width = "0.2.3"
 
 [profile.release]
 lto = true

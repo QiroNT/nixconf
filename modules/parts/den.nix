@@ -32,22 +32,5 @@
     )
   ];
 
-  # synthetic host doesn't have schema for some reason
-  den.schema.home.imports = [
-    (
-      { config, ... }:
-      {
-        host =
-          lib.mkIf (config.hostName != null && !(den.hosts.${config.system} or { }) ? ${config.hostName})
-            {
-              name = config.hostName;
-              inherit (config) system;
-              isLinux = lib.hasSuffix "-linux" config.system;
-              isDarwin = lib.hasSuffix "-darwin" config.system;
-            };
-      }
-    )
-  ];
-
   den.default.includes = [ den.batteries.inputs' ];
 }
