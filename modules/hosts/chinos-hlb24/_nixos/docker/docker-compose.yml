@@ -58,6 +58,16 @@ services:
       - SAVE_NAME=se2
       - DLC_SPACE_AGE=elevated-rails quality
 
+  minecraft-warper:
+    build: ./minecraft/jre21
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    ports:
+      - "25566:25565/tcp"
+    volumes:
+      - /opt/minecraft-warper:/work
+
   minecraft-startech:
     build: ./minecraft/jre21
     restart: unless-stopped

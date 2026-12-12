@@ -14,7 +14,7 @@ in
     enable = true;
     package = pkgs.caddy.withPlugins {
       plugins = [ "pkg.para.party/certdx/exec/caddytls@v0.9.1" ];
-      hash = "sha256-0aoWTPVM766Qmn4oDtt944M51YFPuWZYpJj1x69S30Q=";
+      hash = "sha256-oSuroB4nCdmKLrT6og9nFn0yiysWCuTwm5Cmmmn6X5o=";
     };
     openFirewall = true;
 

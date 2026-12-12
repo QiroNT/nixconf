@@ -18,8 +18,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) name;
     appId = "1690800";
     depotId = "1690802";
-    manifestId = "2874226577494387589";
-    hash = "sha256-8yMj8ZOfLlJlIeMxZctn/ghoQbbZxKcx783o0sGJuAs=";
+    manifestId = "1932578390641959838";
+    hash = "sha256-BE7NcZo4DZXssVJNorlh0qUD9DieYVSIsUGGz46MNQY=";
   };
 
   dontBuild = true;
