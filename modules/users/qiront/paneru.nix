@@ -32,8 +32,9 @@
 
             window_manage = "alt - v";
 
-            window_nextdisplay = "alt - ;";
-            window_nextdisplaysend = "alt + shift - ;";
+            mouse_nextdisplay = "alt - n";
+            window_nextdisplay = "alt + shift - n";
+            window_nextdisplaysend = "alt + shift + ctrl - n";
 
             quit = "alt + ctrl - q";
           }

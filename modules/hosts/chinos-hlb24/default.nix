@@ -76,6 +76,13 @@
         externalInterface = "enp1s0";
       };
 
+      # networkd's `80-container-ve.network` overrides the container's
+      # network for some reason
+      systemd.network.networks."05-nixos-containers" = {
+        matchConfig.Name = "ve-*";
+        linkConfig.Unmanaged = true;
+      };
+
       # exit node
       services.tailscale.useRoutingFeatures = "server";
     };
