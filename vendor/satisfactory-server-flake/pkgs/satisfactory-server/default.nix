@@ -9,7 +9,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   name = "satisfactory-server";
-  version = "21009728";
+  version = "27395949";
 
   binPath = lib.makeBinPath [ xdg-user-dirs ];
 
@@ -18,8 +18,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) name;
     appId = "1690800";
     depotId = "1690802";
-    manifestId = "1932578390641959838";
-    hash = "sha256-BE7NcZo4DZXssVJNorlh0qUD9DieYVSIsUGGz46MNQY=";
+    manifestId = "9142288653293676921";
+    hash = "sha256-Hp/a8VU0h+nALACDbD38Afoyl+/kbNaxVPF4Xo2ZSso=";
   };
 
   dontBuild = true;

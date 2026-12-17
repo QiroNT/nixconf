@@ -155,6 +155,7 @@
                 { app-id = "^vesktop$"; }
               ];
               open-on-workspace = "3";
+              default-column-width.proportion = 0.5;
             }
           ];
 

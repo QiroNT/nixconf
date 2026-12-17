@@ -13,8 +13,8 @@ in
   services.caddy = {
     enable = true;
     package = pkgs.caddy.withPlugins {
-      plugins = [ "pkg.para.party/certdx/exec/caddytls@v0.9.1" ];
-      hash = "sha256-oSuroB4nCdmKLrT6og9nFn0yiysWCuTwm5Cmmmn6X5o=";
+      plugins = [ "pkg.para.party/certdx/exec/caddytls@v0.10.0" ];
+      hash = "sha256-ouwVxpVY3lemQGVZoMuRqyydCdZC4XlDjbdREA6h2J0=";
     };
     openFirewall = true;
 

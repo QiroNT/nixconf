@@ -8,13 +8,13 @@ let
     exec: vendorHash:
     buildGo127Module rec {
       pname = "certdx-${exec}";
-      version = "0.9.1";
+      version = "0.10.0";
 
       src = fetchFromGitHub {
         owner = "ParaParty";
         repo = "certdx";
         rev = "v${version}";
-        sha256 = "sha256-Fpn4cFaklm1ruuaw/JrufYYahXozAf0LyqDfNMSNT7Q=";
+        sha256 = "sha256-cExOru5bIP8UTNz41yzJgfkCFIowk+53gtE/Qf9Z7MA=";
       };
 
       env = {
@@ -39,7 +39,7 @@ let
     };
 in
 {
-  client = buildExec "client" "sha256-qI4Ops7lBIzDT68vTalhbatvSa+ZR2cDcU/pCcdM8Ws=";
-  server = buildExec "server" "sha256-u7C1uGiL0RgjkjeS76kZ7i0fIDkPHQjawp+Cnj/1+/s=";
-  tools = buildExec "tools" "sha256-7CVVoVQmzNiZ9AV2cma3+7SCxMyiYJFMJdNIkED4Pgc=";
+  client = buildExec "client" "sha256-xgo5WXmm/EG4Ua0C3rLRRXouwAnCCnT8JpW/MtLkRB8=";
+  server = buildExec "server" "sha256-GxsqP3LV5rkni8LnvLfZ84G5JO5QD6hmHeUwPDzbzAc=";
+  tools = buildExec "tools" "sha256-miA2WSdTVpEMKxcKl5INDJgE/v5JWC74a4POBURwVD4=";
 }
