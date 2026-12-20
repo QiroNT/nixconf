@@ -18,6 +18,7 @@ let
     overlays = [
       self.overlays.default
       inputs.nur.overlays.default
+      inputs.llm-agents.overlays.shared-nixpkgs
       inputs.nix-cachyos-kernel.overlays.pinned
     ];
   };

@@ -51,6 +51,9 @@
 
             # cloud
             google-cloud-sdk
+
+            # agents
+            llm-agents.antigravity-cli
           ];
 
           programs = {

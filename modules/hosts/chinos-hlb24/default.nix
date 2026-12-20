@@ -13,6 +13,7 @@
       docker
       forgejo
       kernel-latest
+      orca
       satisfactory
       sidestore-vpn
       vaultwarden

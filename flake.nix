@@ -59,6 +59,11 @@
       flake = false;
     };
 
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     satisfactory-server-flake = {
       url = "./vendor/satisfactory-server-flake";
       inputs.nixpkgs.follows = "nixpkgs";

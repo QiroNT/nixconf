@@ -41,6 +41,7 @@ in
           ${cert "immich"}
           ${cert "llm"}
           ${cert "magpie"}
+          ${cert "orca"}
         }
       '';
 
@@ -61,6 +62,9 @@ in
         '';
         "magpie.internal.chino.dev".extraConfig = certdx "magpie" + ''
           reverse_proxy http://localhost:3430
+        '';
+        "orca.internal.chino.dev".extraConfig = certdx "orca" + ''
+          reverse_proxy http://127.0.0.1:6768
         '';
       };
   };
