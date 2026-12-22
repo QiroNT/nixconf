@@ -1,0 +1,13 @@
+server:
+  connections:
+    forgejo:
+      url: https://git.chino.dev/
+      uuid: 68874403-9141-4db4-8bc6-fa463b28c553
+      token_url: file:/run/secrets/runner-token
+
+runner:
+  labels:
+    - ubuntu-latest:docker://catthehacker/ubuntu:act-latest
+
+container:
+  docker_host: "-"

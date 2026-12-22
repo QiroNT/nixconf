@@ -3,12 +3,14 @@ let
   composeDir = "${config.home-manager.users.qiront.programs.nh.osFlake}/modules/hosts/chinos-hlb24/_nixos/docker";
 
   services = [
+    "forgejo-runner"
     "magpie"
     "llama-swap"
   ];
 in
 {
   imports = [
+    ./forgejo-runner
     ./immich
     ./magpie
   ];

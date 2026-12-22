@@ -1,6 +1,22 @@
 name: nixconf
 
 services:
+  forgejo-runner:
+    image: code.forgejo.org/forgejo/runner:13
+    restart: unless-stopped
+    command: [/bin/forgejo-runner, daemon, --config, /config.yaml]
+    group_add:
+      - "131" # NixOS docker group
+    volumes:
+      - ./forgejo-runner/config.yaml:/config.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - type: bind
+        source: /run/secrets/chinos-hlb24/forgejo/runner-token
+        target: /run/secrets/runner-token
+        read_only: true
+        bind:
+          create_host_path: false
+
   magpie:
     image: ghcr.io/yetone/magpie:latest
     restart: unless-stopped

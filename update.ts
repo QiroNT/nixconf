@@ -147,6 +147,31 @@ const steps: Record<string, () => Promise<unknown>> = {
     await replaceIn(file, hash, got)
   },
 
+  async 'forgejo-runner'() {
+    const file = 'modules/hosts/chinos-hlb24/_nixos/docker/docker-compose.yml'
+    const text = await read(file)
+
+    const current = Number(match(text, /code\.forgejo\.org\/forgejo\/runner:(\d+)\s*$/m, 'forgejo-runner major'))
+    const registry = 'https://code.forgejo.org/v2'
+    const { token } = await ofetch(`${registry}/token`)
+    const majors: number[] = []
+    let last: string | undefined
+    do {
+      const { tags } = await ofetch<{ tags: string[] }>(`${registry}/forgejo/runner/tags/list`, {
+        headers: { Authorization: `Bearer ${token}` },
+        query: { last },
+      })
+      majors.push(...tags.filter(tag => /^\d+$/.test(tag)).map(Number))
+      last = tags.at(-1)
+    } while (last)
+
+    if (!majors.length) throw new Error('could not find forgejo-runner major tags')
+    const newer = majors.filter(major => major > current).sort((a, b) => a - b)
+    if (!newer.length) return p.log.info(`major ${current} is up to date`)
+
+    p.log.warn(`forgejo-runner major ${current} -> ${newer.join(', ')} available. Review and update ${file} manually.`)
+  },
+
   async satisfactory() {
     const file = 'vendor/satisfactory-server-flake/pkgs/satisfactory-server/default.nix'
     const text = await read(file)
