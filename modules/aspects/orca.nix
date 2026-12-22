@@ -18,6 +18,7 @@
         antigravity-cli
         claude-code
         codex
+        dsh
       ];
 
       systemd.services.orca = {

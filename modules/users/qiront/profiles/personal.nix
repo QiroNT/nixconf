@@ -1,9 +1,5 @@
-{ self, den, ... }:
+{ self, ... }:
 {
-  den.aspects.qiront.profile.personal.includes = with den.aspects.qiront; [
-    devtools
-  ];
-
   # private npm registry
   den.aspects.qiront.profile.personal.nixos = {
     sops.secrets."personal/npm/npmrc" = {
