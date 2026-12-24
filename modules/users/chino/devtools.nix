@@ -26,10 +26,12 @@
             nodejs_26
             pnpm
             bun
+            prettier
             dprint
 
             # py
             uv
+            black
 
             # go
             go

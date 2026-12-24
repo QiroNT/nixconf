@@ -112,6 +112,8 @@
           lldb
           # java
           jdt-language-server
+          # python
+          zuban
           # markdown
           rumdl
           # spell check
