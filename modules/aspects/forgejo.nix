@@ -80,6 +80,14 @@
                 FROM = "noreply@git.chino.dev";
                 USER = "noreply@git.chino.dev";
               };
+
+              migrations = {
+                ALLOWED_DOMAINS = lib.strings.join ", " [
+                  "github.com"
+                  "*.github.com"
+                  "git.overleaf.com"
+                ];
+              };
             };
             secrets.mailer.PASSWD = config.sops.secrets."chinos-hlb24/forgejo/mailer-password".path;
           };
