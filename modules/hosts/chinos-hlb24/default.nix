@@ -73,7 +73,7 @@
 
       networking.nat = {
         enable = true;
-        internalInterfaces = [ "ve-+" ];
+        internalInterfaces = [ "ve-*" ];
         externalInterface = "enp1s0";
       };
 
